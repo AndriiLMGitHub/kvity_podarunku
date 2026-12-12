@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% load i18n static %}
 
-{% block title %}{% trans "Помилка сервера" %} | Rosela{% endblock %}
+{% block title %}{% trans "Помилка сервера" %} | Квіти і подарунки{% endblock %}
+{% block meta_robots %}noindex, follow{% endblock %}
 
 {% block content %}
 <!-- BREADCRUMB AREA START -->
@@ -11,7 +12,7 @@
             <div class="col-lg-12">
                 <div class="ltn__breadcrumb-inner ltn__breadcrumb-inner-2 justify-content-between">
                     <div class="section-title-area ltn__section-title-2">
-                        <h6 class="section-subtitle ltn__secondary-color">// {% trans "Rosela • Студія флористики" %}</h6>
+                        <h6 class="section-subtitle ltn__secondary-color">// {% trans "Квіти і подарунки • Студія флористики" %}</h6>
                         <h1 class="section-title white-color">{% trans "Помилка 500" %}</h1>
                     </div>
                     <div class="ltn__breadcrumb-list">

@@ -1,7 +1,52 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
-{% block title %}{{ product.name }} | Rosela{% endblock %}
+{% block title %}{{ product.name }} — купити у Вишгороді | Квіти і подарунки{% endblock %}
+{% block meta_description %}{{ product.name }}{% if product.description %}. {{ product.description|striptags|truncatechars:140 }}{% else %}. Замовте квіти та подарунки з доставкою у Вишгороді та Київській області.{% endif %}{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block og_title %}{{ product.name }} — {{ product.price|floatformat:0 }} грн{% endblock %}
+{% block og_description %}{{ product.description|striptags|truncatechars:160|default:'Купити авторський букет або подарунок з доставкою у Вишгороді та Київській області.' }}{% endblock %}
+{% if gallery_images and gallery_images.0.image %}
+{% block og_image %}{{ gallery_images.0.image.url }}{% endblock %}
+{% block twitter_image %}{{ gallery_images.0.image.url }}{% endblock %}
+{% endif %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ product.name|escapejs }}",
+  "description": "{{ product.description|striptags|escapejs|default:'Авторський букет або подарунок від студії Квіти і подарунки' }}",
+  "sku": "{{ product.sku|escapejs }}",
+  "category": "{{ product.category.name|escapejs }}",
+  "url": "https://kvity-podarunky.com.ua{{ request.path }}",
+  "image": "{% if gallery_images and gallery_images.0.image %}{{ gallery_images.0.image.url }}{% endif %}",
+  "brand": {"@type": "Brand", "name": "Квіти і подарунки"},
+  "offers": {
+    "@type": "Offer",
+    "url": "https://kvity-podarunky.com.ua{{ request.path }}",
+    "priceCurrency": "UAH",
+    "price": "{{ product.price }}",
+    "availability": "{% if product.stock > 0 %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {"@id": "https://kvity-podarunky.com.ua/#organization"}
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Головна","item":"https://kvity-podarunky.com.ua/"},
+    {"@type":"ListItem","position":2,"name":"Магазин","item":"https://kvity-podarunky.com.ua{% url 'product_list' %}"},
+    {"@type":"ListItem","position":3,"name":"{{ product.category.name|escapejs }}","item":"https://kvity-podarunky.com.ua{% url 'category_detail' category_slug=product.category.slug %}"},
+    {"@type":"ListItem","position":4,"name":"{{ product.name|escapejs }}","item":"https://kvity-podarunky.com.ua{{ request.path }}"}
+  ]
+}
+</script>
+{% endblock %}
 
 {% block content %}
 

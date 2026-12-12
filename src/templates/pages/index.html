@@ -2,12 +2,16 @@
 {% load static i18n %}
 
 <!-- 1. SEO для головної сторінки -->
-{% block title %}{% trans "Головна" %} | Rosela{% endblock title %}
-{% block meta_description %}{% trans "Rosela - найкращий магазин квітів, авторських букетів та унікальних подарунків." %}{% endblock meta_description %}
+{% block title %}{% trans "Головна" %} | Квіти і подарунки{% endblock title %}
+{% block meta_description %}{% trans "Квіти і подарунки - найкращий магазин квітів, авторських букетів та унікальних подарунків." %}{% endblock meta_description %}
 
 {% block extra_css %}
   <link rel="stylesheet" href="{% static 'css/custom/portfolio.css' %}" />
 {% endblock extra_css %}
+
+{% block preload %}
+  <link rel="preload" as="image" href="{% static 'img/slider/slider-2.jpeg' %}" fetchpriority="high">
+{% endblock preload %}
 
 
 {% block header %}
@@ -74,11 +78,11 @@
                     </h1>
                     
                     <div class="slide-brief animated">
-                      <p>{% trans "Індивідуальний підхід до кожного букета. Швидка та дбайлива доставка по місту в день замовлення." %}</p>
+                      <p>{% trans "Індивідуальний підхід до кожного букета. Швидка та бережна доставка по місту в день замовлення." %}</p>
                     </div>
                     
                     <div class="btn-wrapper animated">
-                      <a href="#" class="theme-btn-1 btn btn-effect-1 text-uppercase">{% trans "Переглянути каталог" %}</a>
+                      <a href="{% url 'product_list' %}" class="theme-btn-1 btn btn-effect-1 text-uppercase">{% trans "Переглянути каталог" %}</a>
                     </div>
                     
                   </div>
@@ -197,9 +201,9 @@
                           {% with main_image=product.images.first %}
                             {% if main_image %}
                               <!-- Використовуємо кастомний клас для фіксації пропорцій -->
-                              <img src="{{ main_image.image.url }}" alt="{{ product.name }}" class="custom-product-img">
+                              <img src="{{ main_image.image.url }}" alt="{{ product.name }}" class="custom-product-img" loading="lazy" decoding="async">
                             {% else %}
-                              <img src="{% static 'img/product/placeholder.png' %}" alt="{{ product.name }}" class="custom-product-img">
+                              <img src="{% static 'img/product/placeholder.png' %}" alt="{{ product.name }}" class="custom-product-img" loading="lazy" decoding="async">
                             {% endif %}
                           {% endwith %}
                         </a>
@@ -215,17 +219,9 @@
                         <div class="product-hover-action">
                           <ul>
                             <li>
-                              <a href="#" 
-                                title="{% trans 'Швидкий перегляд' %}" 
-                                data-bs-toggle="modal" 
-                                data-bs-target="#quick_view_modal"
-                                data-id="{{ product.id }}"
-                                data-name="{{ product.name }}"
-                                data-price="${{ product.price }}"
-                                data-old-price="{% if product.old_price %}${{ product.old_price }}{% endif %}"
-                                data-category="{{ category.name }}"
-                                data-image="{% if product.images.first %}{{ product.images.first.image.url }}{% else %}{% static 'img/product/placeholder.png' %}{% endif %}"
-                                data-description="{{ product.description|striptags|truncatewords:30 }}">
+                              <a href="{% url 'product_detail' product.slug %}"
+                                title="{% trans 'Переглянути товар' %}"
+                                aria-label="{% trans 'Переглянути товар' %}">
                                 <i class="far fa-eye"></i>
                               </a>
                             </li>
@@ -239,11 +235,8 @@
                         <div class="product-ratting">
                           <ul>
                             {% for i in "12345" %}
-                              <li>
-                                <a href="#"><i class="far fa-star"></i></a>
-                              </li>
+                              <li><i class="far fa-star"></i></li>
                             {% endfor %}
-                            <li class="review-total"><a href="#"> (0)</a></li>
                           </ul>
                         </div>
 
@@ -307,7 +300,7 @@
               
               <div class="ltn__testimoni-img">
                 {% if testimonial.avatar %}
-                  <img src="{{ testimonial.avatar.url }}" alt="{{ testimonial.author_name }}" />
+                  <img src="{{ testimonial.avatar.url }}" alt="{{ testimonial.author_name }}" loading="lazy" decoding="async" />
                 {% else %}
                   <img src="{% static 'img/testimonial/5.jpg' %}" alt="{{ testimonial.author_name }}" />
                 {% endif %}

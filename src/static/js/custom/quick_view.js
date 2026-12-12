@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (modalCategory && category) {
-                modalCategory.innerHTML = '<a href="#">' + category + '</a>';
+                modalCategory.textContent = category;
             }
 
 

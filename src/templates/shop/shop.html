@@ -1,7 +1,17 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
-{% block title %}{% trans "Про нас — Студія флористики та подарунків" %} | Rosela{% endblock %}
+{% block title %}{% if category %}{{ category.name }} — {% endif %}{% trans "Купити квіти та подарунки" %} | Квіти і подарунки{% endblock %}
+{% block meta_description %}{% if category %}{% blocktranslate with category_name=category.name %}Замовте {{ category_name }} у магазині Квіти і подарунки. Свіжі букети, доставка у Вишгороді та Київській області.{% endblocktranslate %}{% else %}{% trans "Каталог квітів і подарунків: авторські букети, композиції та стильні подарунки. Доставка у Вишгороді та Київській області." %}{% endif %}{% endblock %}
+
+{% block pagination_links %}
+    {% if page_obj.has_previous %}
+        <link rel="prev" href="{% if category %}{% url 'category_detail' category_slug=category.slug %}{% else %}{% url 'product_list' %}{% endif %}?page={{ page_obj.previous_page_number }}">
+    {% endif %}
+    {% if page_obj.has_next %}
+        <link rel="next" href="{% if category %}{% url 'category_detail' category_slug=category.slug %}{% else %}{% url 'product_list' %}{% endif %}?page={{ page_obj.next_page_number }}">
+    {% endif %}
+{% endblock pagination_links %}
 
 {% block content %}
 
@@ -87,9 +97,9 @@
                                             <div class="ratio ratio-1x1">
                                                 <a href="{% url 'product_detail' product.slug %}">
                                                     {% if product.prefetched_main_images %}
-                                                        <img class="w-100 h-100 object-fit-cover" src="{{ product.prefetched_main_images.0.image.url }}" alt="{{ product.name }}">
+                                                        <img class="w-100 h-100 object-fit-cover" src="{{ product.prefetched_main_images.0.image.url }}" alt="{{ product.name }}" loading="lazy" decoding="async">
                                                     {% else %}
-                                                        <img src="{% static 'img/product/no-image.jpg' %}" alt="{{ product.name }}">
+                                                        <img src="{% static 'img/product/no-image.jpg' %}" alt="{{ product.name }}" loading="lazy" decoding="async">
                                                     {% endif %}
                                                 </a>
                                             </div>
@@ -102,19 +112,9 @@
                                             <div class="product-hover-action">
                                                 <ul>
                                                     <li>
-                                                    <a href="#" 
-                                                        title="{% trans 'Швидкий перегляд' %}" 
-                                                        data-bs-toggle="modal" 
-                                                        data-bs-target="#quick_view_modal"
-                                                        data-id="{{ product.id }}"
-                                                        data-name="{{ product.name }}"
-                                                        data-price="${{ product.price }}"
-                                                        data-old-price="{% if product.old_price %}${{ product.old_price }}{% endif %}"
-                                                        data-category="{{ product.category.name }}"
-                                                        data-image="{% if product.images.first %}{{ product.images.first.image.url }}{% else %}{% static 'img/product/placeholder.png' %}{% endif %}"
-                                                        data-description="{{ product.description|striptags|truncatewords:7 }}"
-                                                        data-badge="{{ product.badge }}"
-                                                        >
+                                                    <a href="{% url 'product_detail' slug=product.slug %}"
+                                                        title="{% trans 'Переглянути товар' %}"
+                                                        aria-label="{% trans 'Переглянути товар' %}">
                                                         <i class="far fa-eye"></i>
                                                     </a>
                                                     </li>

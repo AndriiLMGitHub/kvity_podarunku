@@ -5,22 +5,80 @@
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     
-    <!-- Динамічний SEO-блок -->
-    <title>{% block title %}Rosela - {% trans "Магазин квітів" %}{% endblock title %}</title>
-    <meta name="description" content="{% block meta_description %}{% trans 'Авторські букети та подарунки з доставкою.' %}{% endblock meta_description %}" />
+    <!-- SEO -->
+    <title>{% block title %}Квіти і подарунки - {% trans "Магазин квітів" %}{% endblock title %}</title>
+    <meta name="description" content="{% block meta_description %}{% trans 'Авторські букети, квіти та подарунки з доставкою у Вишгороді та Київській області.' %}{% endblock meta_description %}" />
+    <meta name="keywords" content="{% block meta_keywords %}{% trans 'купити квіти, букет квітів, квіти з доставкою, подарунки, флористика, Вишгород' %}{% endblock meta_keywords %}" />
+    <meta name="author" content="Квіти і подарунки" />
+    <meta name="robots" content="{% block meta_robots %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endblock meta_robots %}" />
+    <link rel="canonical" href="{% block canonical %}https://kvity-podarunky.com.ua{{ request.path }}{% endblock canonical %}" />
+    {% with clean_path=request.path|cut:'/uk'|cut:'/ru'|cut:'/en' %}
+    <link rel="alternate" hreflang="uk" href="https://kvity-podarunky.com.ua/uk{{ clean_path }}" />
+    <link rel="alternate" hreflang="ru" href="https://kvity-podarunky.com.ua/ru{{ clean_path }}" />
+    <link rel="alternate" hreflang="en" href="https://kvity-podarunky.com.ua/en{{ clean_path }}" />
+    <link rel="alternate" hreflang="x-default" href="https://kvity-podarunky.com.ua/uk{{ clean_path }}" />
+    {% endwith %}
+    {% block pagination_links %}{% endblock pagination_links %}
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    
-    <!-- Захист від індексації тестового сайту (прибрати на продакшені) -->
-    <meta name="robots" content="noindex, follow" />
+    <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}" />
+    <meta property="og:site_name" content="Квіти і подарунки" />
+    <meta property="og:title" content="{% block og_title %}{% trans "Квіти і подарунки" %}{% endblock og_title %}" />
+    <meta property="og:description" content="{% block og_description %}{% trans 'Авторські букети, квіти та подарунки з доставкою у Вишгороді та Київській області.' %}{% endblock og_description %}" />
+    <meta property="og:url" content="{% block og_url %}https://kvity-podarunky.com.ua{{ request.path }}{% endblock og_url %}" />
+    <meta property="og:image" content="{% block og_image %}https://kvity-podarunky.com.ua{% static 'img/logo-dark.png' %}{% endblock og_image %}" />
+    <meta property="og:locale" content="{% if LANGUAGE_CODE == 'ru' %}ru_RU{% elif LANGUAGE_CODE == 'en' %}en_US{% else %}uk_UA{% endif %}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{% block twitter_title %}Квіти і подарунки{% endblock twitter_title %}" />
+    <meta name="twitter:description" content="{% block twitter_description %}{% trans 'Авторські букети, квіти та подарунки з доставкою.' %}{% endblock twitter_description %}" />
+    <meta name="twitter:image" content="{% block twitter_image %}https://kvity-podarunky.com.ua{% static 'img/logo-dark.png' %}{% endblock twitter_image %}" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["Florist", "LocalBusiness"],
+          "@id": "https://kvity-podarunky.com.ua/#organization",
+          "name": "Квіти і подарунки",
+          "url": "https://kvity-podarunky.com.ua/",
+          "email": "kvity1331@gmail.com",
+          "telephone": ["+380936252589", "+380994292759"],
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "вул. Дніпровська, 2-а",
+            "addressLocality": "Вишгород",
+            "addressCountry": "UA"
+          },
+          "areaServed": ["Вишгород", "Київська область"],
+          "sameAs": [
+            "https://www.facebook.com/share/1CdEPP2ENG/?mibextid=wwXIfr",
+            "https://www.instagram.com/kvity_podarunky/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kvity-podarunky.com.ua/#website",
+          "url": "https://kvity-podarunky.com.ua/",
+          "name": "Квіти і подарунки",
+          "publisher": {"@id": "https://kvity-podarunky.com.ua/#organization"},
+          "inLanguage": "uk-UA"
+        }
+      ]
+    }
+    </script>
+    {% block extra_schema %}{% endblock extra_schema %}
 
     <!-- GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    {% block preload %}{% endblock preload %}
+    <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300..700&family=Montserrat:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+          rel="stylesheet"
+          media="print"
+          onload="this.media='all'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Jura:wght@300..700&family=Montserrat:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    </noscript>
     <link rel="shortcut icon" href="{% static 'img/favicon.png' %}" type="image/x-icon" />
     
     <!-- Глобальні CSS -->
@@ -35,6 +93,7 @@
   </head>
 
   <body>
+    <a class="visually-hidden-focusable" href="#main-content" style="position:absolute;z-index:9999;">{% trans "Перейти до основного контенту" %}</a>
     <!-- Preloader -->
     {% include 'includes/loaders/_preloader.html' %}
 
@@ -56,7 +115,7 @@
       <div class="ltn__utilize-overlay"></div>
 
       <!-- ОСНОВНИЙ КОНТЕНТ СТОРІНКИ -->
-      <main>
+      <main id="main-content">
         {% block content %}{% endblock content %}
       </main>
 
@@ -75,9 +134,9 @@
     </div>
 
     <!-- Глобальні JS Plugins -->
-    <script src="{% static 'js/plugins.js' %}"></script>
-    <script src="{% static 'js/main.js' %}"></script>
-    <script src="{% static 'js/custom/quick_view.js' %}"></script>
+    <script src="{% static 'js/plugins.js' %}" defer></script>
+    <script src="{% static 'js/main.js' %}" defer></script>
+    <script src="{% static 'js/custom/quick_view.js' %}" defer></script>
     
     <!-- Блок для JS конкретної сторінки (наприклад, Stripe JS тільки для кошика) -->
     {% block extra_js %}{% endblock extra_js %}

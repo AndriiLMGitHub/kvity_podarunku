@@ -30,7 +30,7 @@
               <div class="ltn__blog-img ratio ratio-4x3">
                   <a href="{% url 'blog_detail' post.slug %}" class="d-block">
                       <!-- 3. object-fit-cover змушує будь-яке фото ідеально заповнити рамку без деформації -->
-                      {% if post.image %}
+                      {% if post.image.name %}
                           <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-100 h-100 object-fit-cover">
                       {% else %}
                           <img src="{% static 'img/blog/placeholder.jpg' %}" alt="{{ post.title }}" class="w-100 h-100 object-fit-cover">
@@ -44,17 +44,21 @@
                       <ul>
                           {% if post.author %}
                           <li class="ltn__blog-author">
-                              <a href="#">
+                              {% if post.author %}
+                              <span>
                                   <i class="far fa-user"></i>{% trans "від:" %} {{ post.author.get_full_name|default:post.author.username }}
-                              </a>
+                              </span>
+                              {% endif %}
                           </li>
                           {% endif %}
 
                           {% if post.category %}
                           <li class="ltn__blog-tags">
-                              <a href="#">
+                              {% if post.category %}
+                              <a href="{% url 'blog_list' %}?category={{ post.category.slug }}">
                                   <i class="fas fa-tags"></i>{{ post.category.title }}
                               </a>
+                              {% endif %}
                           </li>
                           {% endif %}
                       </ul>

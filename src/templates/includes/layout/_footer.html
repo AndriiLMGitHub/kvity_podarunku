@@ -10,12 +10,12 @@
                         <div class="footer-logo">
                             <div class="site-logo">
                                 <a href="{% url 'index' %}">
-                                    <img src="{% static 'img/logo-dark.png' %}" alt="Rosela - Магазин квітів">
+                                    <img src="{% static 'img/logo-dark.png' %}" alt="Квіти і подарунки - Магазин квітів">
                                 </a>
                             </div>
                         </div>
                         <p class="seo-text">
-                            {% trans "Професійна студія флористики. Ми створюємо авторські букети, стильні композиції та пропонуємо швидку доставку свіжих квітів, щоб ваші свята були незабутніми." %}
+                            {% trans "Професійна студія флористики. Ми створюємо вишукані букети, стильні композиції та пропонуємо швидку доставку свіжих квітів, щоб ваші свята були незабутніми." %}
                         </p>
                         <div class="footer-address">
                             <ul>
@@ -24,7 +24,9 @@
                                         <i class="icon-placeholder"></i>
                                     </div>
                                     <div class="footer-address-info">
-                                        <p>{% trans "вул. Дніпровська, 2а, м. Вишгород, Україна" %}</p>
+                                        <p>
+                                            {% blocktrans %}вул. Дніпровська, <span class="big-number">2</span>-а, м. Вишгород, Україна{% endblocktrans %}
+                                        </p>
                                     </div>
                                 </li>
                                 <li>
@@ -64,12 +66,6 @@
                                         <i class="fab fa-instagram"></i>
                                     </a>
                                 </li>
-                                <!-- Бонус: Додав Telegram, оскільки для українського бізнесу це мастхев -->
-                                {% comment %} <li>
-                                    <a href="#" title="Telegram" target="_blank" rel="noopener noreferrer">
-                                        <i class="fab fa-telegram-plane"></i>
-                                    </a>
-                                </li> {% endcomment %}
                             </ul>
                         </div>
                     </div>
@@ -109,22 +105,10 @@
                 <!-- 4. Розсилка та оплата -->
                 <div class="col-xl-4 col-md-6 col-sm-12 col-12">
                     <div class="footer-widget footer-newsletter-widget">
-                        <h4 class="footer-title">{% trans "Новини та знижки" %}</h4>
-                        <p>{% trans "Підпишіться на нашу розсилку, щоб першими отримувати спеціальні пропозиції на святкові букети." %}</p>
-                        
-                        <!-- Форма підписки (відцентрована і акуратна) -->
-                        <div class="footer-newsletter">
-                            <form action="#" method="post" id="newsletter-form">
-                                {% csrf_token %}
-                                <div class="mc-field-group">
-                                    <input type="email" name="EMAIL" placeholder="{% trans 'Ваш Email*' %}" required>
-                                </div>
-                                <div class="btn-wrapper">
-                                    <button class="theme-btn-1 btn" type="submit" aria-label="Subscribe">
-                                        <i class="fas fa-location-arrow"></i>
-                                    </button>
-                                </div>
-                            </form>
+                        <h4 class="footer-title">{% trans "Онлайн замовлення" %}</h4>
+                        <p>{% trans "Зв'яжіться з нами для підбору букета, узгодження доставки або індивідуального замовлення." %}</p>
+                        <div class="btn-wrapper">
+                            <a class="theme-btn-1 btn" href="{% url 'contact' %}">{% trans "Зв'язатися" %}</a>
                         </div>
                         
                         <h5 class="mt-30 mb-2">{% trans "Ми приймаємо" %}</h5>
@@ -149,7 +133,7 @@
                 <div class="col-md-6 col-12">
                     <div class="ltn__copyright-design clearfix">
                         <p>
-                            &copy; <span class="current-year"></span> <strong>Квіти подарунки</strong>. {% trans "Усі права захищено." %}
+                            &copy; <span class="current-year"></span> <strong>Квіти і подарунки</strong>. {% trans "Усі права захищено." %}
                         </p>
                     </div>
                 </div>
@@ -166,41 +150,4 @@
         </div>
     </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const newsletterForm = document.getElementById('newsletter-form');
-    
-    if (newsletterForm) {
-        newsletterForm.addEventListener('submit', function (e) {
-            e.preventDefault(); 
-            e.stopPropagation();
-            
-            const emailInput = newsletterForm.querySelector('input[type="email"]');
-            
-            let msgBox = document.getElementById('newsletter-alert');
-            if (!msgBox) {
-                msgBox = document.createElement('div');
-                msgBox.id = 'newsletter-alert';
-                // Відступ збільшено до 15px для кращого візуального розділення
-                msgBox.style.cssText = 'margin-top: 10px; font-size: 14px; font-weight: 600; display: flex; align-items: center; color: #7cb342; transition: opacity 0.5s ease; opacity: 0;';
-                
-                // Вставляємо блок ПІСЛЯ форми, а не всередину
-                newsletterForm.insertAdjacentElement('afterend', msgBox);
-            }
-            
-            msgBox.innerHTML = '<i class="fas fa-check-circle" style="margin-right: 8px;"></i> <span>Дякуємо! Ви успішно підписалися.</span>';
-            
-            setTimeout(() => {
-                msgBox.style.opacity = '1';
-            }, 10);
-            
-            emailInput.value = '';
-            
-            setTimeout(() => {
-                msgBox.style.opacity = '0';
-            }, 4000);
-        });
-    }
-});
-</script>
 </footer>

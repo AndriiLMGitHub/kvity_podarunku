@@ -164,7 +164,7 @@
 
 
 /* ======================================
-   ROSELA — ADMIN LOGIN BUTTON
+   КВІТИ І ПОДАРУНКИ — ADMIN LOGIN BUTTON
 ====================================== */
 
 .ltn__header-options .user-menu>ul>li>a.admin-login-btn {
@@ -210,4 +210,10 @@
     .admin-login-btn i {
         transition: none;
     }
+}
+
+
+.big-number {
+    font-size: 1.5em;
+    /* або потрібний розмір, наприклад 24px */
 }

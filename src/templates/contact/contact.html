@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
 {% load static i18n %}
 
-{% block title %}{% trans "Контакти" %} | Rosela{% endblock title %}
-{% block meta_description %}{% trans "Зв'яжіться з флористами Rosela. Наші контакти, адреса студії та форма замовлення індивідуального букета." %}{% endblock meta_description %}
+{% block title %}{% trans "Контакти" %} | Квіти і подарунки{% endblock title %}
+{% block meta_description %}{% trans "Зв'яжіться з флористами Квіти і подарунки. Наші контакти, адреса студії та форма замовлення індивідуального букета." %}{% endblock meta_description %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/custom/contact_form_checkbox.css' %}">
@@ -73,7 +73,7 @@
                         </div>
                         <h3>{% trans "Студія флористики" %}</h3>
                         <p>
-                            {% trans "вул. Дніпровська, 2а" %}<br>
+                            {% blocktrans %}вул. Дніпровська, <span class="big-number">2</span>-а{% endblocktrans %}<br>
                             {% trans "м. Вишгород, Україна" %}
                         </p>
                     </div>
@@ -99,7 +99,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="input-item input-item-name ltn__custom-icon">
-                                        <input type="text" name="name" placeholder="{% trans 'Ваше імя' %}" required>
+                                        <input type="text" name="name" placeholder="{% trans 'Ваше ім’я' %}" required>
                                     </div>
                                 </div>
                                 <div class="col-md-6">

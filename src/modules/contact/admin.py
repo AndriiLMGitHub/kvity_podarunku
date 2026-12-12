@@ -42,12 +42,12 @@ class ContactMessageAdmin(admin.ModelAdmin):
     @admin.action(description=_('Позначити вибрані як оброблені'))
     def mark_as_processed(self, request, queryset):
         updated = queryset.update(is_processed=True)
-        self.message_user(request, _(f"{updated} заявок успішно позначено як оброблені."))
+        self.message_user(request, _("Позначено обробленими заявок: %(count)d") % {"count": updated})
 
     @admin.action(description=_('Позначити вибрані як НЕ оброблені'))
     def mark_as_unprocessed(self, request, queryset):
         updated = queryset.update(is_processed=False)
-        self.message_user(request, _(f"{updated} заявок повернуто в статус необроблених."))
+        self.message_user(request, _("Повернено в необроблені заявок: %(count)d") % {"count": updated})
 
     # Архітектурне правило: Заборонити кнопку "Додати" в адмінці.
     # Заявки мають надходити ТІЛЬКИ через форму на сайті.

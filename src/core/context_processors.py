@@ -8,7 +8,10 @@ def global_categories(request):
     if categories is None:
         # Якщо в кеші немає, робимо запит до бази даних
         # Обов'язково додаємо .prefetch_related() або .select_related(), якщо є вкладені зв'язки, щоб не викликати N+1
-        categories = Category.objects.filter(is_active=True)
+        categories = list(
+            Category.objects.filter(is_active=True, parent=None)
+            .order_by("sort_order", "name")
+        )
         
         # Зберігаємо в кеш на 24 години (у секундах: 60 * 60 * 24)
         cache.set('shop_global_categories', categories, 86400)
