@@ -33,7 +33,7 @@
                       {% if post.image.name %}
                           <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-100 h-100 object-fit-cover">
                       {% else %}
-                          <img src="{% static 'img/blog/placeholder.jpg' %}" alt="{{ post.title }}" class="w-100 h-100 object-fit-cover">
+                          <img src="{% static 'img/image-unavailable.svg' %}" alt="{% trans 'Фото статті тимчасово недоступне' %}: {{ post.title }}" class="w-100 h-100 object-fit-cover">
                       {% endif %}
                   </a>
               </div>

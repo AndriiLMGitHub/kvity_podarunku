@@ -7,8 +7,10 @@ services:
     restart: unless-stopped
     environment:
       DEBUG: ${DEBUG:-False}
+      IS_PRODUCTION: ${IS_PRODUCTION:-False}
       SECRET_KEY: ${SECRET_KEY:-local-development-only-change-this-secret-key}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DATABASE_URL: ${DATABASE_URL:-}
       DB_NAME: ${DB_NAME:-flower_site}
       DB_USER: ${DB_USER:-flower_site}
       DB_PASSWORD: ${DB_PASSWORD:-local-db-password}

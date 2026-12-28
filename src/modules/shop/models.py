@@ -23,7 +23,7 @@ class ProductQuerySet(models.QuerySet):
         
         main_image_prefetch = Prefetch(
             'images',
-            queryset=ProductImage.objects.filter(is_main=True),
+            queryset=ProductImage.objects.filter(is_main=True).exclude(image=''),
             to_attr='prefetched_main_images' 
         )
         return self.select_related('category').prefetch_related(main_image_prefetch)

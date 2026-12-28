@@ -118,22 +118,20 @@
                         <a href="{{ work.image.url }}"
                           data-rel="lightcase:myCollection"
                           data-lc-options='{"type":"image","showCaption":false,"maxWidth":1400,"maxHeight":900}'
-                          title="{{ work.title }}">
+                          aria-label="{{ work.title }}">
                             <img src="{{ work.image.url }}"
                                 alt="{{ work.title }}"
                                 loading="lazy"
                                 class="portfolio-smart-img d-block w-100">
                         </a>
                     {% else %}
-                        <a href="{% static 'img/product/placeholder.png' %}"
-                          data-rel="lightcase:myCollection"
-                          data-lc-options='{"type":"image","showCaption":false,"maxWidth":1400,"maxHeight":900}'>
-                            <img
-                                src="{% static 'img/product/placeholder.png' %}"
-                                alt="{% trans 'Без фото' %}"
-                                class="portfolio-smart-img d-block w-100"
-                            />
-                        </a>
+                        <img
+                            src="{% static 'img/image-unavailable.svg' %}"
+                            alt="{% trans 'Фото роботи тимчасово недоступне' %}: {{ work.title }}"
+                            class="portfolio-smart-img d-block w-100"
+                            loading="lazy"
+                            decoding="async"
+                        />
                     {% endif %}
                 </div>
             </div>
@@ -201,7 +199,7 @@
                               <!-- Використовуємо кастомний клас для фіксації пропорцій -->
                               <img src="{{ main_image.image.url }}" alt="{{ product.name }}" class="custom-product-img" loading="lazy" decoding="async">
                             {% else %}
-                              <img src="{% static 'img/product/placeholder.png' %}" alt="{{ product.name }}" class="custom-product-img" loading="lazy" decoding="async">
+                              <img src="{% static 'img/image-unavailable.svg' %}" alt="{% trans 'Фото товару тимчасово недоступне' %}: {{ product.name }}" class="custom-product-img" loading="lazy" decoding="async">
                             {% endif %}
                           {% endwith %}
                         </a>

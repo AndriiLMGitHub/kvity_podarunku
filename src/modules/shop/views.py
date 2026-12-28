@@ -43,7 +43,7 @@ def product_detail(request, slug):
     # to_attr не створює додаткових запитів до БД при виводі фото.
     photos = Prefetch(
         "images",
-        queryset=ProductImage.objects.order_by("-is_main", "created_at", "pk"),
+        queryset=ProductImage.objects.exclude(image="").order_by("-is_main", "created_at", "pk"),
         to_attr="gallery_images",
     )
 

@@ -110,6 +110,7 @@ class HomeViewTests(TestCase):
             list(response.context["testimonials"]),
             [first_testimonial],
         )
+        self.assertContains(response, "Фото роботи тимчасово недоступне")
 
     def test_about_page_renders(self):
         response = self.client.get(reverse("about"))

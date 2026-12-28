@@ -83,6 +83,10 @@
                     <div class="ltn__blog-img mb-4 mb-md-5">
                         <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid w-100 shadow-sm" fetchpriority="high" decoding="async">
                     </div>
+                    {% else %}
+                    <div class="ltn__blog-img mb-4 mb-md-5">
+                        <img src="{% static 'img/image-unavailable.svg' %}" alt="{% trans 'Фото статті тимчасово недоступне' %}: {{ post.title }}" class="img-fluid w-100 shadow-sm">
+                    </div>
                     {% endif %}
 
                     <!-- БЛОК КОНТЕНТУ -->

@@ -67,8 +67,8 @@
               />
               {% else %}
               <img
-                src="{% static 'img/blog/1.jpg' %}"
-                alt="Квіти і подарунки Blog"
+                src="{% static 'img/image-unavailable.svg' %}"
+                alt="{% trans 'Фото статті тимчасово недоступне' %}: {{ post.title }}"
                 class="w-100 h-100 object-fit-cover"
                 loading="lazy"
                 decoding="async"

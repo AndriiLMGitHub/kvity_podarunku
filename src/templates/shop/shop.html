@@ -99,7 +99,7 @@
                                                     {% if product.prefetched_main_images %}
                                                         <img class="w-100 h-100 object-fit-cover" src="{{ product.prefetched_main_images.0.image.url }}" alt="{{ product.name }}" loading="lazy" decoding="async">
                                                     {% else %}
-                                                        <img src="{% static 'img/product/no-image.jpg' %}" alt="{{ product.name }}" loading="lazy" decoding="async">
+                                                        <img src="{% static 'img/image-unavailable.svg' %}" alt="{% trans 'Фото товару тимчасово недоступне' %}: {{ product.name }}" loading="lazy" decoding="async">
                                                     {% endif %}
                                                 </a>
                                             </div>

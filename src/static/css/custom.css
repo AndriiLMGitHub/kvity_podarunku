@@ -22,6 +22,44 @@
     height: auto;
 }
 
+/* Keep footer contact icons vertically centered beside one- or multi-line details. */
+.footer-address ul li {
+    display: flex;
+    align-items: center;
+}
+
+.footer-address ul li::after {
+    display: none;
+}
+
+.footer-address ul li .footer-address-icon {
+    display: flex;
+    flex: 0 0 20px;
+    align-items: center;
+    justify-content: center;
+    float: none;
+    margin-right: 15px;
+    line-height: 1;
+}
+
+.footer-address ul li .footer-address-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Align the empty-blog info icon with the message, including wrapped text. */
+.ltn__blog-area .alert[role="alert"] {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left;
+}
+
+.ltn__blog-area .alert[role="alert"] > i {
+    flex: 0 0 auto;
+    margin-right: 0 !important;
+}
+
 @media (max-width: 991.98px) {
     .site-logo img {
         width: 180px;

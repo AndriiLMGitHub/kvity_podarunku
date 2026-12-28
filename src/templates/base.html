@@ -90,9 +90,23 @@
 
     <!-- Блок для CSS конкретної сторінки (наприклад, стилі платіжної форми тільки для checkout.html) -->
     {% block extra_css %}{% endblock extra_css %}
+
+    <!-- Google Tag Manager -->
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-MFHNHFLH');
+    </script>
+    <!-- End Google Tag Manager -->
   </head>
 
-  <body>
+  <body data-image-fallback="{% static 'img/image-unavailable.svg' %}">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MFHNHFLH"
+                      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <a class="visually-hidden-focusable" href="#main-content" style="position:absolute;z-index:9999;">{% trans "Перейти до основного контенту" %}</a>
     <!-- Preloader -->
     {% include 'includes/loaders/_preloader.html' %}
@@ -137,6 +151,34 @@
     <script src="{% static 'js/plugins.js' %}" defer></script>
     <script src="{% static 'js/main.js' %}" defer></script>
     <script src="{% static 'js/custom/quick_view.js' %}" defer></script>
+    <script>
+      document.addEventListener("error", function (event) {
+        const image = event.target;
+        if (!(image instanceof HTMLImageElement) || image.dataset.fallbackApplied) {
+          return;
+        }
+
+        const fallbackUrl = document.body.dataset.imageFallback;
+        if (!fallbackUrl) {
+          return;
+        }
+
+        const originalUrl = new URL(image.currentSrc || image.src, window.location.href);
+        const link = image.closest("a");
+        image.dataset.fallbackApplied = "true";
+        image.alt = image.alt || "Фото тимчасово недоступне";
+        image.src = fallbackUrl;
+
+        if (link && link.href) {
+          const linkUrl = new URL(link.href, window.location.href);
+          if (originalUrl.href === linkUrl.href) {
+            link.removeAttribute("href");
+            link.removeAttribute("data-rel");
+            link.setAttribute("aria-disabled", "true");
+          }
+        }
+      }, true);
+    </script>
     
     <!-- Блок для JS конкретної сторінки (наприклад, Stripe JS тільки для кошика) -->
     {% block extra_js %}{% endblock extra_js %}

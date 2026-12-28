@@ -6,7 +6,7 @@ class PerformanceHeadersMiddleware:
         response = self.get_response(request)
 
         if request.path.startswith("/static/"):
-            response["Cache-Control"] = "public, max-age=31536000, immutable"
+            response["Cache-Control"] = "public, max-age=3600"
         elif response.get("Content-Type", "").startswith("text/html"):
             response["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
 

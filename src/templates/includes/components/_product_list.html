@@ -1,5 +1,5 @@
 <!-- shop/partials/_product_list.html -->
-{% load static %}
+{% load static i18n %}
 
 <div class="tab-content">
     <!-- GRID VIEW -->
@@ -14,7 +14,7 @@
                                 {% if product.prefetched_main_images %}
                                     <img src="{{ product.prefetched_main_images.0.image.url }}" alt="{{ product.name }}">
                                 {% else %}
-                                    <img src="{% static 'img/product/no-image.jpg' %}" alt="{{ product.name }}">
+                                    <img src="{% static 'img/image-unavailable.svg' %}" alt="{% trans 'Фото товару тимчасово недоступне' %}: {{ product.name }}">
                                 {% endif %}
                             </a>
                             {% if product.badge %}

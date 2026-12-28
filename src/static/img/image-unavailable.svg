@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title description">
+  <title id="title">Фото тимчасово недоступне</title>
+  <desc id="description">Зображення не вдалося завантажити зі сховища.</desc>
+  <rect width="800" height="600" fill="#f6f5ef"/>
+  <rect x="18" y="18" width="764" height="564" rx="28" fill="none" stroke="#e5e7dc" stroke-width="2"/>
+  <circle cx="400" cy="260" r="112" fill="#eeefe7"/>
+  <g fill="none" stroke="#8e9b82" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+    <rect x="345" y="214" width="110" height="86" rx="12"/>
+    <circle cx="375" cy="239" r="10"/>
+    <path d="m356 283 28-28 20 20 15-15 24 24"/>
+  </g>
+  <path d="M420 321c-2 22-18 34-38 38m38-20c17-17 33-17 47-8-7 17-22 25-42 23m-31-3c-11-13-25-16-39-11 5 15 17 22 35 22"
+        fill="none" stroke="#a9b49c" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <text x="400" y="430" fill="#596254" font-family="Arial, sans-serif" font-size="24" text-anchor="middle">Фото тимчасово недоступне</text>
+</svg>
