@@ -6,6 +6,7 @@ from django.http import HttpResponse
 from django.utils import timezone
 from django.shortcuts import render
 from django import http
+from django.views.decorators.cache import cache_page
 
 from modules.blog.models import BlogPost
 from modules.portfolio.models import PortfolioWork
@@ -67,6 +68,7 @@ def robots_txt(request: http.HttpRequest) -> HttpResponse:
     return HttpResponse(content, content_type="text/plain")
 
 
+@cache_page(60 * 60)
 def sitemap_xml(request: http.HttpRequest) -> HttpResponse:
     urls = []
 
