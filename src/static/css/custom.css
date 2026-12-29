@@ -27,6 +27,14 @@
     text-align: center !important;
 }
 
+.ltn__breadcrumb-inner-2 .section-subtitle.ltn__secondary-color {
+    text-align: left !important;
+}
+
+.ltn__about-us-area .section-title-area > .section-subtitle.ltn__secondary-color {
+    text-align: left !important;
+}
+
 .ltn__slide-one-active > .ltn__slide-item:first-child {
     background-image: url("../img/slider/slider-2.jpeg");
 }
