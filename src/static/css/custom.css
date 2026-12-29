@@ -22,6 +22,14 @@
     height: auto;
 }
 
+.section-subtitle.ltn__secondary-color {
+    color: #567900 !important;
+}
+
+.footer-payment-title {
+    font-size: 18px;
+}
+
 /* Keep footer contact icons vertically centered beside one- or multi-line details. */
 .footer-address ul li {
     display: flex;

@@ -1,5 +1,6 @@
 {% load static i18n %}
 <footer class="ltn__footer-area">
+    <h2 class="visually-hidden">{% trans "Інформація про магазин" %}</h2>
     <div class="footer-top-area section-bg-1 plr--5">
         <div class="container-fluid">
             <div class="row">
@@ -74,7 +75,7 @@
                 <!-- 2. Навігація сайту -->
                 <div class="col-xl-2 col-md-6 col-sm-6 col-12">
                     <div class="footer-widget footer-menu-widget clearfix">
-                        <h4 class="footer-title">{% trans "Компанія" %}</h4>
+                        <h3 class="footer-title">{% trans "Компанія" %}</h3>
                         <div class="footer-menu">
                             <ul>
                                 <li><a href="{% url 'index' %}">{% trans "Головна" %}</a></li>
@@ -90,7 +91,7 @@
                 <!-- 3. Клієнтський сервіс (Корисні посилання) -->
                 <div class="col-xl-2 col-md-6 col-sm-6 col-12">
                     <div class="footer-widget footer-menu-widget clearfix">
-                        <h4 class="footer-title">{% trans "Покупцям" %}</h4>
+                        <h3 class="footer-title">{% trans "Покупцям" %}</h3>
                         <div class="footer-menu">
                             <ul>
                                 <li><a href="{% url 'delivery_payment' %}">{% trans "Доставка та оплата" %}</a></li>
@@ -105,13 +106,13 @@
                 <!-- 4. Розсилка та оплата -->
                 <div class="col-xl-4 col-md-6 col-sm-12 col-12">
                     <div class="footer-widget footer-newsletter-widget">
-                        <h4 class="footer-title">{% trans "Онлайн замовлення" %}</h4>
+                        <h3 class="footer-title">{% trans "Онлайн замовлення" %}</h3>
                         <p>{% trans "Зв'яжіться з нами для підбору букета, узгодження доставки або індивідуального замовлення." %}</p>
                         <div class="btn-wrapper">
                             <a class="theme-btn-1 btn" href="{% url 'contact' %}">{% trans "Зв'язатися" %}</a>
                         </div>
                         
-                        <h5 class="mt-30 mb-2">{% trans "Ми приймаємо" %}</h5>
+                        <h4 class="footer-payment-title mt-30 mb-2">{% trans "Ми приймаємо" %}</h4>
                         <div class="footer-payment-icons d-flex align-items-center">
                             <!-- Іконка Visa (оригінальний синій колір бренду) -->
                             <i class="fab fa-cc-visa fa-2x" style="color: #1a1f71; margin-right: 10px;" title="Visa"></i>

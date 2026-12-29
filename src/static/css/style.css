@@ -10079,6 +10079,10 @@ ul.wp-block-latest-posts.is-grid.alignwide {
 
 .ltn__section-title-2 .section-subtitle {
   text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  border: 0;
+  max-width: none;
 }
 
 .ltn__section-title-2 .section-title {
@@ -10765,7 +10769,8 @@ ul.wp-block-latest-posts.is-grid.alignwide {
   width: 50px;
 }
 
-.ltn__feature-item-8 .ltn__feature-info h4 {
+.ltn__feature-item-8 .ltn__feature-info h3 {
+  font-size: 20px;
   margin-bottom: 5px;
 }
 
@@ -12214,11 +12219,13 @@ blockquote::before {
   margin-bottom: 15px;
 }
 
-.ltn__testimonial-item-4 .ltn__testimoni-info h4 {
+.ltn__testimonial-item-4 .ltn__testimoni-info h3 {
+  font-size: 20px;
   margin-bottom: 5px;
 }
 
-.ltn__testimonial-item-4 .ltn__testimoni-info h6 {
+.ltn__testimonial-item-4 .ltn__testimoni-info h4 {
+  font-size: 16px;
   margin-bottom: 5px;
   color: var(--ltn__secondary-color);
 }

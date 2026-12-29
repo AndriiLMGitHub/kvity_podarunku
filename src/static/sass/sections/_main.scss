@@ -282,6 +282,10 @@
     margin-bottom: 40px;
     .section-subtitle {
         text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        padding: 0;
+        border: 0;
+        max-width: none;
     }
     .section-title {
         font-size: 72px;
@@ -856,7 +860,8 @@
         width: 50px;
     }
     .ltn__feature-info {
-        h4 {
+        h3 {
+            font-size: 20px;
             margin-bottom: 5px;
         }
         p {
@@ -2124,10 +2129,12 @@ blockquote {
         p {
             margin-bottom: 15px;
         }
-        h4 {
-           margin-bottom: 5px;
+        h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
         }
-        h6 {
+        h4 {
+            font-size: 16px;
             margin-bottom: 5px;
             color: var(--ltn__secondary-color);
         }

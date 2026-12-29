@@ -55,6 +55,45 @@
         --------------------------------------------------------- */
         var $window = $(window),
         $body = $('body');
+        var carouselControlLabels = {
+            uk: { carousel: 'карусель', previous: 'Попередній слайд', next: 'Наступний слайд', slide: 'Перейти до слайду' },
+            ru: { carousel: 'карусель', previous: 'Предыдущий слайд', next: 'Следующий слайд', slide: 'Перейти к слайду' },
+            en: { carousel: 'carousel', previous: 'Previous slide', next: 'Next slide', slide: 'Go to slide' }
+        };
+        var pageLanguage = (document.documentElement.lang || 'uk').slice(0, 2),
+            labels = carouselControlLabels[pageLanguage] || carouselControlLabels.uk,
+            prevArrow = '<button type="button" class="slick-prev" aria-label="' + labels.previous + '"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>',
+            nextArrow = '<button type="button" class="slick-next" aria-label="' + labels.next + '"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>';
+
+        function normalizeSlickAccessibility(slick) {
+            var $slider = slick.$slider,
+                $dots = $slider.find('.slick-dots'),
+                $sectionTitle = $slider.closest('[class*="-area"]').find('.section-title').first(),
+                slideLabel = $slider.attr('data-slide-label') || labels.slide,
+                sliderLabel = $slider.attr('aria-label') || $sectionTitle.text().trim() || labels.carousel;
+
+            $slider.attr({
+                role: 'group',
+                'aria-roledescription': labels.carousel,
+                'aria-label': sliderLabel
+            });
+            $slider.find('.slick-track').removeAttr('role');
+            $slider.find('.slick-slide').removeAttr('role aria-describedby');
+            $dots.removeAttr('role');
+            $dots.find('li').removeAttr('role aria-selected aria-controls id');
+            $dots.find('button')
+                .removeAttr('role aria-controls aria-current')
+                .each(function(index) {
+                    $(this).attr('aria-label', slideLabel + ' ' + (index + 1));
+                });
+            $dots.find('li.slick-active button').attr('aria-current', 'true');
+        }
+
+        $(document).on('init reInit afterChange', '.slick-initialized', function(event, slick) {
+            window.requestAnimationFrame(function() {
+                normalizeSlickAccessibility(slick);
+            });
+        });
 
         /* --------------------------------------------------------
             2. Mobile Menu
@@ -282,8 +321,8 @@
             dots: false,
             arrows: true,
             focusOnSelect: true,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 992,
@@ -361,8 +400,8 @@
             speed: 300,
             slidesToShow: 1,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 1200,
@@ -390,8 +429,8 @@
             speed: 300,
             slidesToShow: 1,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 1200,
@@ -416,8 +455,8 @@
             speed: 300,
             slidesToShow: 3,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 992,
@@ -458,8 +497,8 @@
             speed: 300,
             slidesToShow: 4,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 992,
@@ -502,8 +541,8 @@
             speed: 300,
             slidesToShow: 4,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 992,
@@ -543,8 +582,8 @@
             speed: 300,
             slidesToShow: 4,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 1200,
@@ -594,8 +633,8 @@
             speed: 300,
             slidesToShow: 1,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 1200,
@@ -644,8 +683,8 @@
             speed: 300,
             slidesToShow: 3,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 1200,
@@ -696,8 +735,8 @@
             speed: 300,
             slidesToShow: 1,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 992,
@@ -736,8 +775,8 @@
             speed: 300,
             slidesToShow: 3,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 1200,
@@ -784,8 +823,8 @@
             speed: 300,
             slidesToShow: 3,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 1600,
@@ -840,8 +879,8 @@
             speed: 300,
             slidesToShow: 4,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 1200,
@@ -902,8 +941,8 @@
             slidesToScroll: 1,
             centerMode: true,
             centerPadding: '0px',
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 992,
@@ -946,8 +985,8 @@
             slidesToScroll: 1,
             centerMode: true,
             centerPadding: '80px',
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 992,
@@ -994,8 +1033,8 @@
             slidesToScroll: 1,
             centerMode: true,
             centerPadding: '0px',
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 992,
@@ -1041,8 +1080,8 @@
             slidesToScroll: 1,
             centerMode: true,
             centerPadding: '0px',
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 1200,
@@ -1094,8 +1133,8 @@
                 speed: 300,
                 slidesToShow: 5,
                 slidesToScroll: 1,
-                prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-                nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+                prevArrow: prevArrow,
+                nextArrow: nextArrow,
                 responsive: [
                     {
                         breakpoint: 992,
@@ -1135,8 +1174,8 @@
                 speed: 300,
                 slidesToShow: 1,
                 slidesToScroll: 1,
-                prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-                nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>'
+                prevArrow: prevArrow,
+                nextArrow: nextArrow
             });
         };
 
@@ -1193,8 +1232,8 @@
                         infinite: true,
                         slidesToShow: 3,
                         slidesToScroll: 1,
-                        prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-                        nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+                        prevArrow: prevArrow,
+                        nextArrow: nextArrow,
                         responsive: [{
                             breakpoint: 767,
                             settings: {
@@ -1211,8 +1250,8 @@
                         infinite: true,
                         slidesToShow: 5,
                         slidesToScroll: 1,
-                        prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-                        nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+                        prevArrow: prevArrow,
+                        nextArrow: nextArrow,
                         responsive: [{
                             breakpoint: 119,
                             settings: {
@@ -1315,8 +1354,8 @@
             speed: 1500,
             slidesToShow: 1,
             slidesToScroll: 1,
-            prevArrow: '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-            nextArrow: '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            prevArrow: prevArrow,
+            nextArrow: nextArrow,
             responsive: [
                 {
                     breakpoint: 992,
