@@ -10092,7 +10092,7 @@ ul.wp-block-latest-posts.is-grid.alignwide {
   line-height: 1;
 }
 
-.ltn__section-title-2 p {
+.ltn__section-title-2 p:not(.section-subtitle) {
   padding: 0 0 0 30px;
   border-width: 0 0 0 2px;
   border-style: solid;
@@ -10100,13 +10100,13 @@ ul.wp-block-latest-posts.is-grid.alignwide {
   max-width: 450px;
 }
 
-.ltn__section-title-2.text-right p {
+.ltn__section-title-2.text-right p:not(.section-subtitle) {
   padding: 0 30px 0 0;
   border-width: 0 2px 0 0;
   margin-left: auto;
 }
 
-.ltn__section-title-2.text-center p {
+.ltn__section-title-2.text-center p:not(.section-subtitle) {
   padding: 0 0 0 30px;
   border-width: 0 0 0 2px;
   margin-left: auto;

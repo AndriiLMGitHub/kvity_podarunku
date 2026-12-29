@@ -30,7 +30,8 @@
         data-slide-label="{% trans 'Перейти до слайду' %}">
       
       <!-- СЛАЙД 1 (Вирівнювання по лівому краю) -->
-      <div class="ltn__slide-item ltn__slide-item-2 ltn__slide-item-3 text-color-white--- bg-image" data-bg="{% static 'img/slider/slider-2.jpeg' %}">
+      <div class="ltn__slide-item ltn__slide-item-2 ltn__slide-item-3 text-color-white--- bg-image"
+          data-bg="{% static 'img/slider/slider-2.jpeg' %}">
         <div class="ltn__slide-item-inner">
           <div class="container">
             <div class="row">
@@ -125,6 +126,8 @@
                           aria-label="{{ work.title }}">
                             <img src="{{ work.image.url }}"
                                 alt="{{ work.title }}"
+                                width="600"
+                                height="300"
                                 loading="lazy"
                                 class="portfolio-smart-img d-block w-100">
                         </a>
@@ -132,6 +135,8 @@
                         <img
                             src="{% static 'img/image-unavailable.svg' %}"
                             alt="{% trans 'Фото роботи тимчасово недоступне' %}: {{ work.title }}"
+                            width="600"
+                            height="300"
                             class="portfolio-smart-img d-block w-100"
                             loading="lazy"
                             decoding="async"
@@ -202,9 +207,9 @@
                           {% with main_image=product.images.first %}
                             {% if main_image %}
                               <!-- Використовуємо кастомний клас для фіксації пропорцій -->
-                              <img src="{{ main_image.image.url }}" alt="{{ product.name }}" class="custom-product-img" loading="lazy" decoding="async">
+                              <img src="{{ main_image.image.url }}" alt="{{ product.name }}" class="custom-product-img" width="600" height="600" loading="lazy" decoding="async">
                             {% else %}
-                              <img src="{% static 'img/image-unavailable.svg' %}" alt="{% trans 'Фото товару тимчасово недоступне' %}: {{ product.name }}" class="custom-product-img" loading="lazy" decoding="async">
+                              <img src="{% static 'img/image-unavailable.svg' %}" alt="{% trans 'Фото товару тимчасово недоступне' %}: {{ product.name }}" class="custom-product-img" width="600" height="600" loading="lazy" decoding="async">
                             {% endif %}
                           {% endwith %}
                         </a>

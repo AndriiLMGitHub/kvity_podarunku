@@ -24,6 +24,11 @@
 
 .section-subtitle.ltn__secondary-color {
     color: #567900 !important;
+    text-align: center !important;
+}
+
+.ltn__slide-one-active > .ltn__slide-item:first-child {
+    background-image: url("../img/slider/slider-2.jpeg");
 }
 
 .footer-payment-title {
@@ -77,6 +82,15 @@
 @media (max-width: 575.98px) {
     .site-logo img {
         width: 160px;
+    }
+}
+
+@media (max-width: 767px) {
+    .ltn__slide-one-active:not(.slick-initialized) > .ltn__slide-item:first-child .ltn__slide-animation > *,
+    .ltn__slide-one-active.slick-initialized .slick-current .ltn__slide-animation > * {
+        opacity: 1;
+        visibility: visible;
+        animation: none;
     }
 }
 
