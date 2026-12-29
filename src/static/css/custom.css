@@ -31,6 +31,12 @@
     background-image: url("../img/slider/slider-2.jpeg");
 }
 
+@media (min-width: 768px) {
+    .ltn__slide-one-active:not(.slick-initialized) > .ltn__slide-item:not(:first-child) {
+        display: none;
+    }
+}
+
 .footer-payment-title {
     font-size: 18px;
 }
