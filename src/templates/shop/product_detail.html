@@ -57,7 +57,7 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="ltn__breadcrumb-inner ltn__breadcrumb-inner-2 justify-content-between">
-                    <div class="section-title-area ltn__section-title-2">
+                    <div class="section-title-area ltn__section-title-2 text-left">
                         <h6 class="section-subtitle ltn__secondary-color">
                             // {% trans "Деталі товару" %}
                         </h6>
@@ -158,9 +158,6 @@
                                             {% endif %}
                                         </li>
                                         <li>
-                                            <strong>{% trans "Артикул:" %}</strong> {{ product.sku }}
-                                        </li>
-                                        <li>
                                             <strong>{% trans "Категорія:" %}</strong> {{ product.category.name }}
                                         </li>
                                     </ul>
@@ -243,81 +240,45 @@
                         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 align-items-stretch">
                             {% for item in related_products %}
                             <div class="col d-flex">
-                                <div class="ltn__product-item ltn__product-item-3
-                                            w-100 h-100 d-flex flex-column">
-
-                                    <!-- КЛІКАБЕЛЬНА ЧАСТИНА -->
-                                    <a href="{% url 'product_detail' slug=item.slug %}"
-                                    class="d-flex flex-column flex-grow-1 text-decoration-none">
-
-                                        <!-- ФОТО: ФІКСОВАНІ ПРОПОРЦІЇ -->
-                                        <div class="position-relative">
-
-                                            <!-- ФОТО -->
-                                            <div class="ratio ratio-1x1 overflow-hidden bg-light">
+                                <div class="ltn__product-item ltn__product-item-3 text-center w-100 h-100 d-flex flex-column">
+                                    <div class="product-img">
+                                        <div class="product-image-frame">
+                                            <a href="{% url 'product_detail' slug=item.slug %}">
                                                 {% with item_photo=item.gallery_images.0 %}
                                                     {% if item_photo %}
                                                         <img src="{{ item_photo.image.url }}"
-                                                            alt="{{ item.name }}"
-                                                            loading="lazy"
-                                                            class="w-100 h-100 object-fit-cover">
+                                                             alt="{{ item.name }}"
+                                                             loading="lazy"
+                                                             class="w-100 h-100 object-fit-cover">
                                                     {% else %}
-                                                        <div class="d-flex align-items-center
-                                                                    justify-content-center
-                                                                    w-100 h-100 text-muted">
-                                                            {% trans "Без фото" %}
-                                                        </div>
+                                                        <img src="{% static 'img/image-unavailable.svg' %}"
+                                                             alt="{% trans 'Фото товару тимчасово недоступне' %}: {{ item.name }}"
+                                                             loading="lazy"
+                                                             class="w-100 h-100 object-fit-cover">
                                                     {% endif %}
                                                 {% endwith %}
-                                            </div>
-
-                                            <!-- БЕЙДЖ СПРАВА ЗВЕРХУ -->
-                                            {% if item.badge %}
-                                                <div class="position-absolute top-0 end-0 m-3"
-                                                    style="z-index: 5;">
-
-                                                    <div class="product-badge"
-                                                        style="position: static; top: auto; left: auto; right: auto;">
-
-                                                        <ul class="list-unstyled m-0 p-0">
-                                                            <li class="sale-badge">
-                                                                {{ item.badge }}
-                                                            </li>
-                                                        </ul>
-
-                                                    </div>
-                                                </div>
-                                            {% endif %}
-
+                                            </a>
                                         </div>
+                                        {% if item.badge %}
+                                            <div class="product-badge">
+                                                <ul><li class="sale-badge">{{ item.badge }}</li></ul>
+                                            </div>
+                                        {% endif %}
+                                    </div>
 
-                                        <!-- ІНФОРМАЦІЯ -->
-                                        <div class="product-info p-3
-                                                    d-flex flex-column flex-grow-1">
-
-                                            <h3 class="product-title mb-3">
+                                    <div class="product-info d-flex flex-column flex-grow-1">
+                                        <h3 class="product-title">
+                                            <a href="{% url 'product_detail' slug=item.slug %}">
                                                 {{ item.name }}
-                                            </h3>
-
-                                            <div class="product-price d-flex flex-wrap
-                                                        align-items-center gap-2 mt-auto">
-
-                                                <span class="text-nowrap">
-                                                    {{ item.price|floatformat:2 }}&nbsp;грн
-                                                </span>
-
-                                                {% if item.old_price and item.old_price > item.price %}
-                                                    <del class="text-nowrap">
-                                                        {{ item.old_price|floatformat:2 }}&nbsp;грн
-                                                    </del>
-                                                {% endif %}
-
-                                            </div>
-
+                                            </a>
+                                        </h3>
+                                        <div class="product-price mt-auto">
+                                            <span>{{ item.price|floatformat:2 }}&nbsp;грн</span>
+                                            {% if item.old_price and item.old_price > item.price %}
+                                                <del>{{ item.old_price|floatformat:2 }}&nbsp;грн</del>
+                                            {% endif %}
                                         </div>
-
-                                    </a>
-
+                                    </div>
                                 </div>
                             </div>
                             {% endfor %}

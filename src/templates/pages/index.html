@@ -225,7 +225,16 @@
                         <div class="product-hover-action">
                           <ul>
                             <li>
-                              <a href="{% url 'product_detail' product.slug %}"
+                              <a href="#"
+                                data-bs-toggle="modal"
+                                data-bs-target="#quick_view_modal"
+                                data-name="{{ product.name }}"
+                                data-price="${{ product.price }}"
+                                {% if product.old_price %}data-old-price="${{ product.old_price }}"{% endif %}
+                                data-category="{{ product.category.name }}"
+                                data-image="{% if product.images.first %}{{ product.images.first.image.url }}{% else %}{% static 'img/image-unavailable.svg' %}{% endif %}"
+                                data-description="{{ product.description }}"
+                                data-badge="{{ product.badge }}"
                                 title="{% trans 'Переглянути товар' %}"
                                 aria-label="{% trans 'Переглянути товар' %}">
                                 <i class="far fa-eye"></i>

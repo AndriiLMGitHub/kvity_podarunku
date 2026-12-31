@@ -94,12 +94,12 @@
                                 <div class="col-xl-3 col-lg-4 col-sm-6 col-6">
                                     <div class="ltn__product-item ltn__product-item-3 text-center">
                                         <div class="product-img">
-                                            <div class="ratio ratio-1x1">
-                                                <a href="{% url 'product_detail' product.slug %}">
+                                            <div class="product-image-frame">
+                                                <a href="{% url 'product_detail' slug=product.slug %}">
                                                     {% if product.prefetched_main_images %}
                                                         <img class="w-100 h-100 object-fit-cover" src="{{ product.prefetched_main_images.0.image.url }}" alt="{{ product.name }}" loading="lazy" decoding="async">
                                                     {% else %}
-                                                        <img src="{% static 'img/image-unavailable.svg' %}" alt="{% trans 'Фото товару тимчасово недоступне' %}: {{ product.name }}" loading="lazy" decoding="async">
+                                                        <img class="w-100 h-100 object-fit-cover" src="{% static 'img/image-unavailable.svg' %}" alt="{% trans 'Фото товару тимчасово недоступне' %}: {{ product.name }}" loading="lazy" decoding="async">
                                                     {% endif %}
                                                 </a>
                                             </div>
@@ -112,7 +112,16 @@
                                             <div class="product-hover-action">
                                                 <ul>
                                                     <li>
-                                                    <a href="{% url 'product_detail' slug=product.slug %}"
+                                                    <a href="#"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#quick_view_modal"
+                                                        data-name="{{ product.name }}"
+                                                        data-price="${{ product.price }}"
+                                                        {% if product.old_price %}data-old-price="${{ product.old_price }}"{% endif %}
+                                                        data-category="{{ product.category.name }}"
+                                                        data-image="{% if product.prefetched_main_images %}{{ product.prefetched_main_images.0.image.url }}{% else %}{% static 'img/image-unavailable.svg' %}{% endif %}"
+                                                        data-description="{{ product.description }}"
+                                                        data-badge="{{ product.badge }}"
                                                         title="{% trans 'Переглянути товар' %}"
                                                         aria-label="{% trans 'Переглянути товар' %}">
                                                         <i class="far fa-eye"></i>
@@ -122,7 +131,7 @@
                                             </div>
                                         </div>
                                         <div class="product-info">
-                                            <h2 class="product-title"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h2>
+                                            <h2 class="product-title"><a href="{% url 'product_detail' slug=product.slug %}">{{ product.name }}</a></h2>
                                             <div class="product-price">
                                                 <span>${{ product.price }}</span>
                                                 {% if product.old_price %}<del>${{ product.old_price }}</del>{% endif %}

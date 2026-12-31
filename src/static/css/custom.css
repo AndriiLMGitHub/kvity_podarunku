@@ -113,10 +113,87 @@
    2. ЗОБРАЖЕННЯ ТОВАРІВ
    ========================================= */
 .custom-product-img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important;
+    object-position: center;
+    display: block;
+    z-index: 1 !important;
+}
+
+.ltn__product-item-3 .product-img {
     width: 100%;
     aspect-ratio: 1 / 1;
-    object-fit: cover;
+    background-color: #fff;
+}
+
+.ltn__product-item-3 .product-img > a {
     display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ltn__product-item-3 .product-img > a > img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: transparent;
+    z-index: 1 !important;
+}
+
+.ltn__product-item-3 .product-hover-action {
+    z-index: 5;
+}
+
+.ltn__product-item-3 .product-badge,
+.product-image-frame + .product-badge {
+    z-index: 10;
+}
+
+.ltn__related-product-area > .section-title-area {
+    text-align: center;
+}
+
+.ltn__related-product-area .section-title-area p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ltn__related-product-area .ltn__product-item-3 .product-title {
+    min-height: 52px;
+}
+
+.ltn__breadcrumb-area .ltn__breadcrumb-inner-2 > .section-title-area.text-left,
+.ltn__breadcrumb-area .ltn__breadcrumb-inner-2 > .section-title-area.text-left .section-subtitle,
+.ltn__breadcrumb-area .ltn__breadcrumb-inner-2 > .section-title-area.text-left .section-title {
+    text-align: left;
+}
+
+.product-image-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: transparent;
+}
+
+.product-image-frame > a {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.product-image-frame > a > img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: transparent;
+    z-index: 1;
 }
 
 

@@ -35,10 +35,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (modalBadge) {
                 if (badge && badge !== "None" && badge.trim() !== "") {
-                    modalBadge.innerHTML = `<ul><li class="sale-badge">${badge}</li></ul>`;
+                    var badgeList = document.createElement('ul');
+                    var badgeItem = document.createElement('li');
+                    badgeItem.className = 'sale-badge';
+                    badgeItem.textContent = badge;
+                    badgeList.appendChild(badgeItem);
+                    modalBadge.replaceChildren(badgeList);
                     modalBadge.style.display = 'block';
                 } else {
-                    modalBadge.innerHTML = '';
+                    modalBadge.replaceChildren();
                     modalBadge.style.display = 'none';
                 }
             }
