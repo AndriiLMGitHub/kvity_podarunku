@@ -577,7 +577,7 @@
         --------------------------------------------------------- */
         $('.ltn__tab-product-slider-one-active').slick({
             arrows: true,
-            dots: false,
+            dots: true,
             infinite: true,
             speed: 300,
             slidesToShow: 4,
@@ -589,7 +589,8 @@
                     breakpoint: 1200,
                     settings: {
                         slidesToShow: 3,
-                        slidesToScroll: 1
+                        slidesToScroll: 1,
+                        dots: true
                     }
                 },
                 {
@@ -621,6 +622,7 @@
                 }
             ]
         });
+
 
 
         /* --------------------------------------------------------

@@ -165,6 +165,60 @@
     min-height: 52px;
 }
 
+.ltn__tab-product-slider-one-active.slick-dotted {
+    padding-bottom: 20px;
+}
+
+.ltn__tab-product-slider-one-active .slick-dots {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: 20px !important;
+    margin: 15px 0 0 !important;
+    padding: 0 !important;
+    text-align: center;
+    z-index: 20;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.ltn__tab-product-slider-one-active .slick-dots li,
+.ltn__tab-product-slider-one-active .slick-dots li button {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.ltn__tab-product-slider-one-active .slick-dots li {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: #cfcfcf !important;
+}
+
+.ltn__tab-product-slider-one-active .slick-dots li.slick-active {
+    background: #567900 !important;
+}
+
+.ltn__tab-product-slider-one-active .slick-dots li button {
+    width: 10px !important;
+    height: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    background: #cfcfcf !important;
+    cursor: pointer;
+}
+
+.ltn__tab-product-slider-one-active .slick-dots li.slick-active button {
+    background: #567900 !important;
+}
+
 .ltn__breadcrumb-area .ltn__breadcrumb-inner-2 > .section-title-area.text-left,
 .ltn__breadcrumb-area .ltn__breadcrumb-inner-2 > .section-title-area.text-left .section-subtitle,
 .ltn__breadcrumb-area .ltn__breadcrumb-inner-2 > .section-title-area.text-left .section-title {

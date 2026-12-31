@@ -191,7 +191,7 @@
             <div class="tab-pane fade {% if forloop.first %}active show{% endif %}" id="tab_{{ category.slug }}">
               <div class="ltn__product-tab-content-inner">
                 <!-- Контейнер слайдера -->
-                <div class="row ltn__tab-product-slider-one-active slick-arrow-1"
+                <div class="row ltn__tab-product-slider-one-active slick-arrow-1 slick-slide-dots-1"
                     data-slide-label="{% trans 'Перейти до слайду' %}">
                   
                   {% for product in category.products.all %}
